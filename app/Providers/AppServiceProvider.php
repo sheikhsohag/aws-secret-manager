@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use App\Services\SecretsManager;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -12,7 +11,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->singleton(SecretsManager::class, fn () => new SecretsManager(config('aws_secrets')));
+        //
     }
 
     /**
@@ -20,6 +19,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        $this->app->make(SecretsManager::class)->apply();
+        //
     }
 }

@@ -6,8 +6,7 @@
         $labels = [
             'aws' => 'Loaded from AWS',
             'cache' => 'From AWS (cached)',
-            'env' => 'Using .env (AWS disabled)',
-            'error' => 'AWS failed, using .env',
+            'env' => 'Using .env (DB_SECRET_ID not set)',
         ];
     @endphp
 
@@ -17,19 +16,14 @@
             <span class="badge b-{{ $secrets->source }}">{{ $labels[$secrets->source] }}</span>
         </div>
         <dl class="kv">
-            <dt>Secret ID</dt><dd>{{ config('aws_secrets.secret_id') ?: '(not set)' }}</dd>
-            <dt>Region</dt><dd>{{ config('aws_secrets.region') }}</dd>
-            <dt>Fetched at</dt><dd>{{ $secrets->fetchedAt ?? '-' }}</dd>
-            <dt>Secret keys</dt><dd>{{ $secrets->values ? implode(', ', array_keys($secrets->values)) : '-' }}</dd>
+            <dt>Secret ID</dt><dd>{{ config('secrets_manager.db_secret_id') ?: '(not set)' }}</dd>
+            <dt>Region</dt><dd>{{ config('secrets_manager.region') }}</dd>
             <dt>DB host</dt><dd>{{ $db['host'] ?? '-' }}:{{ $db['port'] ?? '' }}</dd>
             <dt>DB name</dt><dd>{{ $db['database'] ?? '-' }}</dd>
             <dt>DB user</dt><dd>{{ $db['username'] ?? '-' }}</dd>
             <dt>DB password</dt><dd>{{ $mask($db['password'] ?? null) }}</dd>
         </dl>
-        @if ($secrets->error)
-            <div class="error">{{ $secrets->error }}</div>
-        @endif
-        @if (config('aws_secrets.enabled'))
+        @if (config('secrets_manager.db_secret_id'))
             <form method="POST" action="{{ route('secret.refresh') }}" style="margin-top:14px">
                 @csrf
                 <button class="btn btn-light btn-sm">Clear cache &amp; re-fetch secret</button>
