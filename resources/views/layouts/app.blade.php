@@ -28,7 +28,11 @@
         .flash { background: #dbeafe; color: #1e40af; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
         .error { background: #fee2e2; color: #991b1b; padding: 10px 14px; border-radius: 6px; margin-top: 12px; font-size: 14px; word-break: break-word; }
         label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-        input { width: 100%; padding: 9px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; margin-bottom: 4px; }
+        input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; margin-bottom: 4px; font-family: inherit; background: #fff; }
+        textarea { min-height: 90px; resize: vertical; }
+        .nav { display: flex; gap: 6px; margin-bottom: 16px; }
+        .nav a { padding: 6px 12px; border-radius: 6px; text-decoration: none; color: #374151; font-size: 14px; }
+        .nav a.on { background: #fff; color: #2563eb; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
         .field { margin-bottom: 16px; }
         .field small { color: #dc2626; }
         .actions { display: flex; gap: 6px; }
@@ -37,6 +41,10 @@
 </head>
 <body>
 <div class="wrap">
+    <nav class="nav">
+        <a href="{{ route('users.index') }}" class="{{ request()->routeIs('users.*') ? 'on' : '' }}">Users</a>
+        <a href="{{ route('smtp.index') }}" class="{{ request()->routeIs('smtp.*') ? 'on' : '' }}">SMTP checker</a>
+    </nav>
     @if (session('status'))
         <div class="flash">{{ session('status') }}</div>
     @endif
